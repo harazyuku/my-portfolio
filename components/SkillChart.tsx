@@ -11,7 +11,6 @@ import {
   ResponsiveContainer,
   CartesianGrid,
 } from "recharts";
-import ShuffleText from "./ShuffleText";
 
 const data = [
   { skill: "HTML/CSS", level: 50 },
@@ -135,12 +134,13 @@ const CustomTooltip = ({
     return (
       <div className="rounded-lg border border-white/20 bg-black/80 p-4 shadow-xl backdrop-blur-md">
         <p className="mb-1 text-sm font-bold tracking-wider text-gray-400">
-          <ShuffleText>{label ?? ""}</ShuffleText>
+          {label}
         </p>
         <div className="flex items-center gap-2">
           <div className="h-2 w-2 rounded-full bg-[#4f46e5]" />
           <p className="text-xl font-semibold text-white">
-            <ShuffleText>{`${value}%`}</ShuffleText>
+            {value}
+            <span className="ml-1 text-xs text-gray-500">%</span>
           </p>
         </div>
       </div>
