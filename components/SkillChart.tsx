@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import ShuffleTextLibrary from "shuffle-text";
 import {
   BarChart,
   Bar,
@@ -10,6 +11,7 @@ import {
   ResponsiveContainer,
   CartesianGrid,
 } from "recharts";
+import ShuffleText from "./ShuffleText";
 
 const data = [
   { skill: "HTML/CSS", level: 50 },
@@ -27,6 +29,95 @@ const data = [
   { skill: "Linux/CLI", level: 35 },
 ];
 
+type ChartTickProps = {
+  x?: number;
+  y?: number;
+  payload?: {
+    value: string | number;
+  };
+};
+
+function useShuffleSvgText(text: string) {
+  const textRef = useRef<SVGTextElement>(null);
+
+  useEffect(() => {
+    const element = textRef.current;
+
+    if (!element) {
+      return;
+    }
+
+    const shuffle = new ShuffleTextLibrary(
+      element as unknown as HTMLElement,
+    );
+    shuffle.duration = 750;
+    shuffle.emptyCharacter = "·";
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (
+          entry.isIntersecting &&
+          !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          shuffle.start();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 },
+    );
+
+    observer.observe(element);
+
+    return () => {
+      observer.disconnect();
+      shuffle.stop();
+      element.textContent = text;
+      shuffle.dispose();
+    };
+  }, [text]);
+
+  return textRef;
+}
+
+function SkillTick({ x = 0, y = 0, payload }: ChartTickProps) {
+  const text = String(payload?.value ?? "");
+  const textRef = useShuffleSvgText(text);
+
+  return (
+    <text
+      ref={textRef}
+      x={x}
+      y={y}
+      dy={16}
+      fill="#9ca3af"
+      fontSize={12}
+      textAnchor="end"
+      transform={`rotate(-45 ${x} ${y})`}
+    >
+      {text}
+    </text>
+  );
+}
+
+function PercentageTick({ x = 0, y = 0, payload }: ChartTickProps) {
+  const text = `${payload?.value ?? 0}%`;
+  const textRef = useShuffleSvgText(text);
+
+  return (
+    <text
+      ref={textRef}
+      x={x}
+      y={y}
+      dy={4}
+      fill="#9ca3af"
+      fontSize={12}
+      textAnchor="end"
+    >
+      {text}
+    </text>
+  );
+}
+
 // Rechartsの型定義エラーを避けるため、必要なプロパティを定義
 interface CustomTooltipProps {
   active?: boolean;
@@ -43,12 +134,13 @@ const CustomTooltip = ({
     const value = payload[0].value;
     return (
       <div className="rounded-lg border border-white/20 bg-black/80 p-4 shadow-xl backdrop-blur-md">
-        <p className="mb-1 text-sm font-bold tracking-wider text-gray-400">{label}</p>
+        <p className="mb-1 text-sm font-bold tracking-wider text-gray-400">
+          <ShuffleText>{label ?? ""}</ShuffleText>
+        </p>
         <div className="flex items-center gap-2">
           <div className="h-2 w-2 rounded-full bg-[#4f46e5]" />
           <p className="text-xl font-semibold text-white">
-            {value}
-            <span className="ml-1 text-xs text-gray-500">%</span>
+            <ShuffleText>{`${value}%`}</ShuffleText>
           </p>
         </div>
       </div>
@@ -77,20 +169,17 @@ export default function SkillChart() {
           <XAxis 
             dataKey="skill" 
             stroke="#9ca3af" 
-            fontSize={12}
             tickLine={false}
             axisLine={false}
-            angle={-45}
-            textAnchor="end"
             interval={0}
+            tick={<SkillTick />}
           />
           <YAxis 
             domain={[0, 100]} 
             stroke="#9ca3af" 
-            fontSize={12}
             tickLine={false}
             axisLine={false}
-            tickFormatter={(value) => `${value}%`}
+            tick={<PercentageTick />}
           />
           <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255,255,255,0.05)' }} />
           <Bar 

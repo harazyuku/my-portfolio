@@ -7,6 +7,7 @@ import SkillChart from "@/components/SkillChart";
 import WorkCard from "@/components/WorkCard";
 import Contact from "@/components/Contact";
 import CatBackground from "@/components/CatBackground";
+import ShuffleText from "@/components/ShuffleText";
 import { motion, Variants } from "framer-motion";
 
 const fadeInVariant: Variants = {
@@ -61,7 +62,7 @@ export default function Page() {
         >
           <div className="mx-auto max-w-7xl">
             <h2 className="mb-12 inline-block border-b border-white/20 pb-4 text-4xl font-semibold tracking-widest">
-              SKILLS
+              <ShuffleText duration={750}>SKILLS</ShuffleText>
             </h2>
             <div className="rounded-xl border border-white/10 bg-black/20 p-6">
               <SkillChart />
@@ -79,7 +80,7 @@ export default function Page() {
           variants={fadeInVariant}
         >
           <h2 className="mb-12 inline-block border-b border-white/20 pb-4 text-4xl font-semibold tracking-widest">
-            WORKS
+            <ShuffleText duration={750}>WORKS</ShuffleText>
           </h2>
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3 ">
             <WorkCard
@@ -123,7 +124,7 @@ export default function Page() {
 
         {/* フッター的な余白 */}
         <footer className="py-10 text-center text-sm text-white-500">
-          © 2026 IKehara Portfolio
+          <ShuffleText>© 2026 IKehara Portfolio</ShuffleText>
         </footer>
       </div>
     </main>

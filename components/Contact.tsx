@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { MdEmail } from "react-icons/md";
 import { FaBriefcase, FaArrowRightLong } from "react-icons/fa6";
+import ShuffleText from "./ShuffleText";
 
 export default function Contact() {
     return (
@@ -24,7 +25,7 @@ export default function Contact() {
                     text-gray-400
                 "
             >
-                GET IN TOUCH
+                <ShuffleText>GET IN TOUCH</ShuffleText>
             </p>
 
             <h2
@@ -36,7 +37,7 @@ export default function Contact() {
                     font-semibold
                 "
             >
-                CONTACT
+                <ShuffleText duration={750}>CONTACT</ShuffleText>
             </h2>
 
             <div className="space-y-4 md:space-y-5">
@@ -62,10 +63,10 @@ export default function Contact() {
                         <FaBriefcase className="text-2xl md:text-3xl" />
                         <div>
                             <p className="text-lg md:text-xl font-medium">
-                                CrowdWorks
+                                <ShuffleText>CrowdWorks</ShuffleText>
                             </p>
                             <p className="text-xs md:text-sm text-gray-400 hidden md:block">
-                                crowdworks.jp
+                                <ShuffleText>crowdworks.jp</ShuffleText>
                             </p>
                         </div>
                     </div>
@@ -103,10 +104,10 @@ export default function Contact() {
                         <MdEmail className="text-2xl md:text-3xl" />
                         <div>
                             <p className="text-lg md:text-xl font-medium">
-                                Email
+                                <ShuffleText>Email</ShuffleText>
                             </p>
                             <p className="text-xs md:text-sm text-gray-400 hidden md:block">
-                                ikehara.yuto.gaku@gmail.com
+                                <ShuffleText>ikehara.yuto.gaku@gmail.com</ShuffleText>
                             </p>
                         </div>
                     </div>
@@ -134,7 +135,7 @@ export default function Contact() {
                     text-gray-500
                 "
             >
-                Thank you for visiting.
+                <ShuffleText>Thank you for visiting.</ShuffleText>
             </p>
         </div>
     );
