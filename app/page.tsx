@@ -1,132 +1,172 @@
-"use client";
+import Link from 'next/link';
+import InlineGif from '@/components/InlineGif';
+import LatestPostsSection from '@/components/LatestPostsSection';
+import Navbar from '@/components/Navbar';
+import VisitorCounter from '@/components/VisitorCounter';
+import { getLastUpdate, getLatestPosts } from '@/data/posts';
 
-import Header from "@/components/Header";
-import Left from "@/components/Left";
-import Right from "@/components/Right";
-import SkillChart from "@/components/SkillChart";
-import WorkCard from "@/components/WorkCard";
-import Contact from "@/components/Contact";
-import CatBackground from "@/components/CatBackground";
-import ShuffleText from "@/components/ShuffleText";
-import { motion, Variants } from "framer-motion";
+// Transplanted from hara-brog/resources/js/pages/Home.tsx.
+// Data now comes from data/posts.ts instead of Inertia props.
+export default function Home() {
+    const latestPosts = getLatestPosts(6);
+    const lastUpdate = getLastUpdate();
 
-const fadeInVariant: Variants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { 
-    opacity: 1, 
-    y: 0,
-    transition: { duration: 0.8, ease: "easeOut" }
-  }
-};
+    return (
+        <div className="retro-page">
+            <Navbar />
 
+            <main className="retro-container retro-site-frame py-2">
+                <div className="retro-location mb-3">
+                    <span className="text-[#e26666]">IKEHARA PRESS</span> /
+                    HOME / LATEST NEWS
+                    <span className="float-right hidden text-[#766] sm:inline">
+                        LAST UPDATE: {lastUpdate}
+                    </span>
+                </div>
 
-export default function Page() {
-  return (
-    <main className="relative min-h-screen bg-black text-white">
-      {/* 背景 3Dモデル */}
-      <div className="fixed inset-0 z-0">
-        <CatBackground />
-        <div className="absolute inset-0 bg-black/50" />
-      </div>
+                <div className="grid gap-3 md:grid-cols-[240px_minmax(0,1fr)]">
+                    <aside className="space-y-3 self-start">
+                        <section className="retro-panel">
+                            <h2 className="retro-heading">プロフィール</h2>
+                            <div className="p-3">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                    src="https://cdn.jsdelivr.net/gh/harazyuku/hara-brog@main/public/images/IMG_9062.jpg"
+                                    alt="池原優斗"
+                                    className="mb-3 h-28 w-28 border border-[#5a4848] bg-[#111] object-cover sm:h-36 sm:w-36 md:aspect-square md:h-auto md:w-full"
+                                />
+                                <p className="mb-1 text-sm font-bold text-[#eee9e9]">
+                                    池原 優斗
+                                </p>
+                                <p className="text-xs leading-5 text-[#aaa1a1]">
+                                    銀行を4ヶ月で退職し、Webエンジニアを目指して上京しました。
+                                </p>
+                                <Link
+                                    href="/posts"
+                                    className="retro-link mt-3 inline-block text-xs"
+                                >
+                                    View all entries »
+                                </Link>
+                            </div>
+                        </section>
 
-      {/* コンテンツ */}
-      <div className="relative z-10 flex min-h-screen flex-col">
-        <Header />
+                        <section className="retro-panel">
+                            <h2 className="retro-heading">DEVELOPMENT</h2>
+                            <ul className="space-y-2 p-3 text-xs text-[#b5abab]">
+                                <li className="flex min-h-6 items-center justify-between gap-3">
+                                    <span>
+                                        <span className="text-[#d45353]">
+                                            ›
+                                        </span>{' '}
+                                        PHP / Laravel
+                                    </span>
+                                    <InlineGif
+                                        src="https://cdn.jsdelivr.net/gh/harazyuku/hara-brog@main/public/images/icon-laravel-pixel.svg"
+                                        className="retro-float-icon size-5"
+                                    />
+                                </li>
+                                <li className="flex min-h-6 items-center justify-between gap-3">
+                                    <span>
+                                        <span className="text-[#d45353]">
+                                            ›
+                                        </span>{' '}
+                                        TypeScript / React
+                                    </span>
+                                    <InlineGif
+                                        src="https://cdn.jsdelivr.net/gh/harazyuku/hara-brog@main/public/images/icon-react-pixel.svg"
+                                        className="retro-float-icon size-5 [animation-delay:-.35s]"
+                                    />
+                                </li>
+                                <li className="flex min-h-6 items-center justify-between gap-3">
+                                    <span>
+                                        <span className="text-[#d45353]">
+                                            ›
+                                        </span>{' '}
+                                        Inertia.js
+                                    </span>
+                                    <InlineGif
+                                        src="https://cdn.jsdelivr.net/gh/harazyuku/hara-brog@main/public/images/icon-inertia-pixel.svg"
+                                        className="retro-float-icon size-5 [animation-delay:-.7s]"
+                                    />
+                                </li>
+                            </ul>
+                        </section>
 
-        {/* ヒーローセクション */}
-        <section 
-          id="home" 
-          className="flex-1"
-        >
-          <div className="mx-auto flex w-full max-w-7xl flex-col px-6 py-20 lg:flex-row lg:items-center lg:justify-between lg:px-10">
-            {/* メインヒーローエリア */}
-            <div className="flex flex-1 items-center py-10 lg:py-0">
-              <Left />
-            </div>
+                        <section className="retro-panel">
+                            <h2 className="retro-heading">QUICK LINKS</h2>
+                            <div className="flex flex-col gap-2 p-3 text-xs">
+                                <a
+                                    href="https://github.com/harazyuku"
+                                    className="retro-link flex min-h-6 items-center justify-between gap-3"
+                                    target="_blank"
+                                    rel="noreferrer"
+                                >
+                                    <span>MY GitHub</span>
+                                    <InlineGif
+                                        src="https://cdn.jsdelivr.net/gh/harazyuku/hara-brog@main/public/images/icon-github-pixel.svg"
+                                        className="retro-float-icon size-5 [animation-delay:-1.05s]"
+                                    />
+                                </a>
+                                <a
+                                    href="https://github.com/harazyuku/my-portfolio"
+                                    className="retro-link flex min-h-6 items-center justify-between gap-3"
+                                    target="_blank"
+                                    rel="noreferrer"
+                                >
+                                    <span>SOURCE</span>
+                                    <InlineGif
+                                        src="https://cdn.jsdelivr.net/gh/harazyuku/hara-brog@main/public/images/icon-source-pixel.svg"
+                                        className="retro-float-icon size-5 [animation-delay:-1.4s]"
+                                    />
+                                </a>
+                            </div>
+                        </section>
+                    </aside>
 
-            {/* プロフィール・詳細エリア */}
-            <div id="main" className="flex flex-1 justify-center lg:justify-end py-10 lg:py-0">
-              <Right />
-            </div>
-          </div>
-        </section>
+                    <div className="min-w-0 space-y-3">
+                        <section className="retro-panel">
+                            <h1 className="retro-heading">
+                                WELCOME TO IKEHARA PRESS
+                            </h1>
+                            <div className="p-4">
+                                <div className="news-ticker mb-4">
+                                    <p className="news-ticker__text pixel-title text-base font-bold">
+                                        <span className="news-ticker__item">
+                                            ★
+                                            池原優斗による個人ニュースサイト
+                                        </span>
+                                        <span className="news-ticker__item">
+                                            ★
+                                            Web開発・上京生活・日々の出来事を不定期更新中
+                                        </span>
+                                        <span className="news-ticker__item">
+                                            ★ 最新記事は「LATEST
+                                            NEWS」からどうぞ
+                                        </span>
+                                        <span className="news-ticker__item">
+                                            ★ コメント・感想お待ちしています
+                                            ★
+                                        </span>
+                                    </p>
+                                </div>
+                                <p className="text-left text-xs text-[#b5abab]">
+                                    あなたは <VisitorCounter />{' '}
+                                    人目の訪問者です。
+                                </p>
+                            </div>
+                        </section>
+                        <LatestPostsSection posts={latestPosts} />
+                    </div>
+                </div>
+            </main>
 
-        {/* スキルチャートセクション */}
-        <motion.section 
-          id="skill" 
-          className="bg-black/60 px-6 py-20 lg:px-10"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.05 }}
-          variants={fadeInVariant}
-        >
-          <div className="mx-auto max-w-7xl">
-            <h2 className="mb-12 inline-block border-b border-white/20 pb-4 text-4xl font-semibold tracking-widest">
-              <ShuffleText duration={750}>SKILLS</ShuffleText>
-            </h2>
-            <div className="rounded-xl border border-white/10 bg-black/20 p-6">
-              <SkillChart />
-            </div> 
-          </div>
-        </motion.section>
-
-        {/* 実績セクション */}
-        <motion.section 
-          id="history" 
-          className="mx-auto max-w-7xl px-6 py-20 lg:px-10"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.05 }}
-          variants={fadeInVariant}
-        >
-          <h2 className="mb-12 inline-block border-b border-white/20 pb-4 text-4xl font-semibold tracking-widest">
-            <ShuffleText duration={750}>WORKS</ShuffleText>
-          </h2>
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3 ">
-            <WorkCard
-            period="2025.10 - Present"
-              title="Web Engineer"
-              tech="Next.js / Laravel / AWS"
-              description="現在、Next.js/Laravelを中心に、ECサイト開発に従事。既存システムの改修・保守を担当し、チーム開発や実務での開発プロセスを経験。"
-            />
-            <WorkCard
-            period="2025.04 - 2025.09"
-              title="Personal Development"
-              tech="Laravel / React / Inertia.js"
-              description="LaravelとReactを組み合わせたWebアプリケーションを個人開発。認証機能やCRUD機能の実装を通じて、フロントエンドとバックエンドを連携した開発を経験。"
-            />
-            <WorkCard
-            period="2024.06 - 2025.03"
-              title="Modern Web Development"
-              tech="HTML / CSS / JavaScript / PHP"
-              description="Web開発の基礎を学習。個人開発を通じてCRUD機能や認証機能の実装、Git/GitHubを活用した開発フローを習得。"
-            />
-          </div>
-        </motion.section>
-
-        {/* コンタクトセクション */}
-        <motion.section
-          id="contact"
-          className="
-                flex
-                items-center
-                justify-center
-                px-6
-                py-20
-            "
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3, margin: "-100px" }}
-          variants={fadeInVariant}
-        >
-          <Contact />
-        </motion.section>
-
-        {/* フッター的な余白 */}
-        <footer className="py-10 text-center text-sm text-white-500">
-          <ShuffleText>© 2026 IKehara Portfolio</ShuffleText>
-        </footer>
-      </div>
-    </main>
-  );
+            <footer className="w-full border-t-3 border-double border-[#5d4141] bg-black px-3 py-4 text-center text-[10px] leading-5 text-[#706767]">
+                推奨環境：1024×768以上 / JavaScript ON
+                <br />
+                無断転載禁止！リンクはご自由にどうぞ。管理人：池原優斗
+                <br />
+                IKEHARA PRESS © 2026 · Powered by Next.js
+            </footer>
+        </div>
+    );
 }

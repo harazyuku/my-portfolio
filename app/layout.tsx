@@ -1,20 +1,18 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { DotGothic16 } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// Same font the blog loaded from Google Fonts in app.blade.php.
+const dotGothic16 = DotGothic16({
+  weight: "400",
+  variable: "--font-dotgothic",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Yuto Ikehara | Portfolio",
-  description: "Web Engineer Yuto Ikehara's portfolio site.",
+  title: "IKEHARA PRESS",
+  description:
+    "池原優斗による個人ニュースサイト。Web開発・上京生活・日々の出来事を不定期更新中。",
 };
 
 export default function RootLayout({
@@ -23,13 +21,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="ja"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth`}
-    >
-      <body className="min-h-full flex flex-col">
-        {children}
-      </body>
+    <html lang="ja" className={`${dotGothic16.variable} h-full`}>
+      <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
 }
