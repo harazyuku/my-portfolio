@@ -326,6 +326,23 @@
     .markdown-body hr {
         @apply my-8 border-[#604747];
     }
+
+    .markdown-body table {
+        @apply mb-5 w-full border-collapse text-sm;
+    }
+
+    .markdown-body th,
+    .markdown-body td {
+        @apply border border-[#493838] px-3 py-2 text-left;
+    }
+
+    .markdown-body th {
+        @apply bg-[#302222] font-bold text-[#e08a8a];
+    }
+
+    .markdown-body tr:nth-child(even) td {
+        @apply bg-[#171313];
+    }
 }
 
 @keyframes news-ticker-scroll {
