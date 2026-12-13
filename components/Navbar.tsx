@@ -52,7 +52,7 @@ function Navbar() {
                             <img
                                 src="https://cdn.jsdelivr.net/gh/harazyuku/hara-brog@main/public/images/retro-tech-decoration.gif"
                                 alt="パソコンの周りをLaravel、React、TypeScriptのロゴが回るレトロGIF"
-                                className="h-9 w-auto max-w-24 object-contain sm:h-14 sm:max-w-40"
+                                className="mr-[-0.5rem] h-8 w-auto max-w-20 object-contain sm:mr-0 sm:h-12 sm:max-w-36"
                             />
                         </div>
                     </div>

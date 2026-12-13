@@ -38,7 +38,6 @@ export default async function PostShow({
     }
 
     const contentHtml = await marked.parse(post.content);
-    const comments = post.comments ?? [];
 
     return (
         <div className="retro-page pb-20">
@@ -112,96 +111,6 @@ export default async function PostShow({
                     </div>
                 </div>
 
-                {/* コメントセクション */}
-                <section id="comments" className="mt-12 scroll-mt-4">
-                    <h2 className="retro-heading mb-4 flex items-center gap-2">
-                        ■ BBS / コメント
-                        <span className="text-[10px] text-[#9e9292]">
-                            {comments.length}件
-                        </span>
-                    </h2>
-
-                    <div className="retro-panel p-5 sm:p-8">
-                        {/* コメント投稿フォーム（静的サイトのため無効化） */}
-                        <div className="mb-10 border-b border-[#554545] pb-10">
-                            <div className="space-y-4">
-                                <div className="mb-2 flex items-center gap-2">
-                                    <span className="h-1.5 w-1.5 rounded-full bg-blue-600"></span>
-                                    <h3 className="text-sm font-bold text-[#f0ebeb]">
-                                        &gt;&gt; コメントを投稿する
-                                    </h3>
-                                </div>
-
-                                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                                    <div>
-                                        <input
-                                            type="text"
-                                            className="retro-input max-w-full text-sm opacity-50 sm:w-60"
-                                            placeholder="名無し"
-                                            maxLength={10}
-                                            disabled
-                                        />
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <textarea
-                                        className="retro-input resize-none text-sm opacity-50"
-                                        placeholder="ここにコメントを入力してください..."
-                                        rows={4}
-                                        maxLength={255}
-                                        disabled
-                                    ></textarea>
-                                </div>
-
-                                <div className="flex items-center justify-between gap-4">
-                                    <p className="text-xs text-[#887e7e]">
-                                        ※
-                                        静的サイト移行のため、コメント投稿は現在受け付けていません。
-                                    </p>
-                                    <button
-                                        type="button"
-                                        disabled
-                                        className="da-button shrink-0 px-6 py-2 disabled:opacity-50"
-                                    >
-                                        コメントを送信
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* コメント一覧 */}
-                        <div className="space-y-4">
-                            {comments.length > 0 ? (
-                                comments.map((commentItem) => (
-                                    <div
-                                        key={commentItem.id}
-                                        className="border-b border-[#413535] p-4"
-                                    >
-                                        <div className="mb-3 flex items-center justify-between">
-                                            <div className="flex items-center gap-2">
-                                                <span className="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
-                                                <h4 className="text-sm font-bold text-[#f0ebeb]">
-                                                    {commentItem.name}
-                                                </h4>
-                                            </div>
-                                            <time className="text-[10px] tracking-wider text-[#887e7e]">
-                                                {commentItem.created_at}
-                                            </time>
-                                        </div>
-                                        <p className="ml-0.5 whitespace-pre-wrap break-words border-l border-[#5b4545] pl-3.5 text-sm leading-relaxed text-[#b5abab]">
-                                            {commentItem.content}
-                                        </p>
-                                    </div>
-                                ))
-                            ) : (
-                                <p className="border-t border-[#413535] py-10 text-center text-sm text-[#887e7e]">
-                                    まだコメントはありません。
-                                </p>
-                            )}
-                        </div>
-                    </div>
-                </section>
             </main>
         </div>
     );
