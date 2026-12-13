@@ -102,7 +102,7 @@ export default async function PostShow({
                     <div className="text-center md:text-left">
                         <h3 className="retro-heading mb-3">■ ABOUT AUTHOR</h3>
                         <p className="mb-4 leading-relaxed text-[#b5abab]">
-                            銀行を4ヶ月で辞め、エンジニアを目指して上京。現在、監禁されながら（？）LaravelとReactを猛勉強中。
+                            ただのエンジニア。引っ越したいなぁと思って生きてる。
                             このブログは、その生存確認と学習の記録です。
                         </p>
                         <div className="flex justify-center gap-4 text-xs text-[#e26666] md:justify-start">

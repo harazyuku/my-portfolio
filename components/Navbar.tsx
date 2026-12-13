@@ -24,7 +24,7 @@ function Navbar() {
             />
             <header className="border-y border-[#3b3030] border-t-[#8f2d2d] bg-black text-xs">
                 <div className="retro-container">
-                    <div className="flex min-h-20 flex-col justify-center gap-2 border-x border-[#332828] px-3 py-2 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex min-h-20 flex-row items-center justify-between gap-2 border-x border-[#332828] px-3 py-2">
                         <Link
                             href="/"
                             className="pixel-title group flex w-fit items-center gap-2 text-2xl text-[#f0ebeb]"
@@ -39,8 +39,8 @@ function Navbar() {
                             IKEHARA{' '}
                             <span className="text-[#d45353]">PRESS</span>
                         </Link>
-                        <div className="hidden items-center gap-3 sm:flex">
-                            <div className="text-right">
+                        <div className="flex items-center gap-3">
+                            <div className="hidden text-right sm:block">
                                 <p className="retro-blink text-[#d8b66b]">
                                     ☆ WELCOME TO MY HOMEPAGE ☆
                                 </p>
