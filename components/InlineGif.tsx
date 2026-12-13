@@ -19,7 +19,7 @@ export default function InlineGif({
             alt={alt}
             aria-hidden={alt === '' ? true : undefined}
             className={[
-                'inline-block size-[1em] shrink-0 object-contain align-[-0.12em] [image-rendering:pixelated]',
+                'inline-block shrink-0 object-contain align-[-0.12em] [image-rendering:pixelated]',
                 className,
             ]
                 .filter(Boolean)

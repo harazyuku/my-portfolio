@@ -80,6 +80,7 @@
 
 @layer components {
     .retro-page {
+        overflow-x: clip;
         @apply relative isolate min-h-screen text-[#dedada];
     }
 

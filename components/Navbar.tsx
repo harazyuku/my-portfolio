@@ -27,14 +27,14 @@ function Navbar() {
                     <div className="flex min-h-20 flex-row items-center justify-between gap-2 border-x border-[#332828] px-3 py-2">
                         <Link
                             href="/"
-                            className="pixel-title group flex w-fit items-center gap-2 text-2xl text-[#f0ebeb]"
+                            className="pixel-title group flex w-fit shrink-0 items-center gap-2 text-xl text-[#f0ebeb] sm:text-2xl"
                         >
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
                                 src="https://cdn.jsdelivr.net/gh/harazyuku/hara-brog@main/public/images/mario-dancing.gif"
                                 alt=""
                                 aria-hidden="true"
-                                className="h-16 w-auto object-contain"
+                                className="h-12 w-auto object-contain sm:h-16"
                             />
                             IKEHARA{' '}
                             <span className="text-[#d45353]">PRESS</span>
@@ -52,7 +52,7 @@ function Navbar() {
                             <img
                                 src="https://cdn.jsdelivr.net/gh/harazyuku/hara-brog@main/public/images/retro-tech-decoration.gif"
                                 alt="パソコンの周りをLaravel、React、TypeScriptのロゴが回るレトロGIF"
-                                className="h-12 w-auto max-w-36 object-contain"
+                                className="h-7 w-auto max-w-20 object-contain sm:h-12 sm:max-w-36"
                             />
                         </div>
                     </div>
