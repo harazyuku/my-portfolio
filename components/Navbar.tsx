@@ -24,18 +24,18 @@ function Navbar() {
             />
             <header className="border-y border-[#3b3030] border-t-[#8f2d2d] bg-black text-xs">
                 <div className="retro-container">
-                    <div className="flex min-h-20 flex-row items-center justify-between gap-2 border-x border-[#332828] px-3 py-2">
+                    <div className="relative flex min-h-20 flex-row items-center justify-between gap-2 border-x border-[#332828] px-3 py-2">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                            src="https://cdn.jsdelivr.net/gh/harazyuku/hara-brog@main/public/images/mario-dancing.gif"
+                            alt=""
+                            aria-hidden="true"
+                            className="h-14 w-auto shrink-0 object-contain sm:h-[4.5rem]"
+                        />
                         <Link
                             href="/"
-                            className="pixel-title group flex w-fit shrink-0 items-center gap-2 text-xl text-[#f0ebeb] sm:text-2xl"
+                            className="pixel-title absolute left-1/2 -translate-x-1/2 text-xl whitespace-nowrap text-[#f0ebeb] sm:text-2xl"
                         >
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                                src="https://cdn.jsdelivr.net/gh/harazyuku/hara-brog@main/public/images/mario-dancing.gif"
-                                alt=""
-                                aria-hidden="true"
-                                className="h-12 w-auto object-contain sm:h-16"
-                            />
                             IKEHARA{' '}
                             <span className="text-[#d45353]">PRESS</span>
                         </Link>
@@ -52,7 +52,7 @@ function Navbar() {
                             <img
                                 src="https://cdn.jsdelivr.net/gh/harazyuku/hara-brog@main/public/images/retro-tech-decoration.gif"
                                 alt="パソコンの周りをLaravel、React、TypeScriptのロゴが回るレトロGIF"
-                                className="h-7 w-auto max-w-20 object-contain sm:h-12 sm:max-w-36"
+                                className="h-9 w-auto max-w-24 object-contain sm:h-14 sm:max-w-40"
                             />
                         </div>
                     </div>
