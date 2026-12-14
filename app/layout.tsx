@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DotGothic16 } from "next/font/google";
+import PageShuffleEffect from "@/components/PageShuffleEffect";
 import "./globals.css";
 
 // Same font the blog loaded from Google Fonts in app.blade.php.
@@ -22,7 +23,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja" className={`${dotGothic16.variable} h-full`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <PageShuffleEffect />
+        {children}
+      </body>
     </html>
   );
 }
